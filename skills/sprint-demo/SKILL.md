@@ -133,7 +133,7 @@ Assign each item a **category tag** (prefix in slide bullets):
 - Cross-repo efforts (OSSMC, operator, docs, or helm-charts aligned with a Kiali feature)
 - Documentation or design proposals with external links
 
-Skip noise: version-bump commits (`Prepare for next version`), merge commits, routine dependency bumps (unless security/CVE), lint-only changes.
+Skip noise: version-bump commits (`Prepare for next version`), merge commits, routine dependency bumps (unless security/CVE), lint-only changes, and minor cleanups/sub-tasks that belong to a larger epic or PR — fold those into the epic's bullet or drop them.
 
 ## Step 4 — Produce slide content
 
@@ -157,7 +157,7 @@ V<VERSION> Activity
 
 One major theme per slide. Include:
 - Short title (feature area)
-- 3–6 bullet points explaining the change
+- 3–6 bullet points, each substantial enough to stand alone on a slide. Minor sub-tasks, cleanups, and follow-ups that belong to a larger epic or PR (e.g. test-suite tidy-ups, helper deduplication) are part of that effort's bullet, never bullets of their own
 - Navigation hint where useful (`Overview → Namespaces`)
 - Link to docs if available (`kiali.io/docs/...`)
 - Screenshot links from the PRs (see Step 2), listed as `#NNNN — <url>` under a `Screenshots:` line — the user picks and embeds them in the deck; only the image goes on the slide, the `#NNNN` is provenance for the user
@@ -230,5 +230,6 @@ Emit a single `## Sprint Demo Draft` section containing all slide text, then a `
 - [ ] OSSMC-specific items sourced from `openshift-servicemesh-plugin`, not duplicated from kiali
 - [ ] No duplicate bullets across notable changes and bug fixes
 - [ ] Deep-dive slides cover the most demo-worthy themes, not every bullet
+- [ ] No bullet is a minor sub-task or cleanup of another bullet's epic
 - [ ] Every deep-dive slide lists screenshot links from its PRs (`#NNNN — <url>`), or notes that the PR has none
 - [ ] No screenshot is described from memory — only linked
