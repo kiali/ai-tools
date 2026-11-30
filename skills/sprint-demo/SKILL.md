@@ -160,7 +160,8 @@ V<VERSION> Activity
 
 One major theme per slide. Include:
 - Short title (feature area)
-- 3–6 bullet points, each substantial enough to stand alone on a slide. Minor sub-tasks, cleanups, and follow-ups that belong to a larger epic or PR (e.g. test-suite tidy-ups, helper deduplication) are part of that effort's bullet, never bullets of their own
+- 3–6 bullet points, **short and compact** — telegraphic phrases of a few words, not full sentences; slide space is scarce and the visual should dominate. Minor sub-tasks, cleanups, and follow-ups that belong to a larger epic or PR are part of that effort's bullet, never bullets of their own
+- A `Presenter notes:` subsection right after the slide content, holding the longer explanations for each bullet (what changed, why, how it works) — the presenter reads these while speaking; they are never slide text
 - Navigation hint where useful (`Overview → Namespaces`)
 - Link to docs if available (`kiali.io/docs/...`)
 - Screenshot links from the PRs (see Step 2), listed as `#NNNN — <url>` under a `Screenshots:` line — the user picks and embeds them in the deck; only the image goes on the slide, the `#NNNN` is provenance for the user
@@ -234,5 +235,6 @@ Emit a single `## Sprint Demo Draft` section containing all slide text, then a `
 - [ ] No duplicate bullets across notable changes and bug fixes
 - [ ] Deep-dive slides cover the most demo-worthy themes, not every bullet
 - [ ] No bullet is a minor sub-task or cleanup of another bullet's epic
+- [ ] Main-slide bullets are telegraphic phrases, not sentences; full explanations live in `Presenter notes:`
 - [ ] Every deep-dive slide lists screenshot links from its PRs (`#NNNN — <url>`), or notes that the PR has none
 - [ ] No screenshot is described from memory — only linked
