@@ -93,6 +93,17 @@ Cross-reference with `kiali/kiali.io` release notes draft if one exists:
 content/en/news/release-notes.md
 ```
 
+### Screenshot links for deep-dive slides
+
+PRs for user-facing changes usually embed screenshots or screen recordings in the body. The model may be unable to view images, so **never try to describe a screenshot** — just collect its link and pass it to the user to place in the slide. For each deep-dive candidate PR:
+
+```bash
+gh pr view <N> --repo kiali/kiali --json body \
+  --jq '.body | [scan("https://[^\\s\\)\\]\"]+") | select(test("\\.(png|jpe?g|gif|webp)(\\?|$)|/(assets|user-images\\.githubusercontent\\.com)/"))] | unique'
+```
+
+This catches markdown-embedded images, `user-attachments/assets` links (GitHub drag-and-drop, often short screen recordings), and `user-images.githubusercontent.com` URLs. An empty list just means the PR has no embedded media — check the PR's linked issue too if the slide needs a visual.
+
 ## Step 3 — Classify changes
 
 Assign each item a **category tag** (prefix in slide bullets):
@@ -149,6 +160,7 @@ One major theme per slide. Include:
 - 3–6 bullet points explaining the change
 - Navigation hint where useful (`Overview → Namespaces`)
 - Link to docs if available (`kiali.io/docs/...`)
+- Screenshot links from the PRs (see Step 2), listed as `#NNNN — <url>` under a `Screenshots:` line — the user picks and embeds them in the deck
 
 ### Slide — Notable changes
 
@@ -200,7 +212,7 @@ https://x.com/KialiProject
 Present the draft and ask:
 
 1. Which deep-dive topics to keep/drop/add?
-2. Any items to emphasize for the live demo (need screenshots)?
+2. Any items to emphasize for the live demo (need screenshots)? Flag PRs whose screenshot links are missing so the author can attach them.
 3. Should release notes on kiali.io be updated with the same content?
 
 ## Output format
@@ -218,3 +230,5 @@ Emit a single `## Sprint Demo Draft` section containing all slide text, then a `
 - [ ] OSSMC-specific items sourced from `openshift-servicemesh-plugin`, not duplicated from kiali
 - [ ] No duplicate bullets across notable changes and bug fixes
 - [ ] Deep-dive slides cover the most demo-worthy themes, not every bullet
+- [ ] Every deep-dive slide lists screenshot links from its PRs (`#NNNN — <url>`), or notes that the PR has none
+- [ ] No screenshot is described from memory — only linked

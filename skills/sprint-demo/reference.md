@@ -21,6 +21,10 @@ git log ${PREV}..HEAD --oneline --no-merges --grep='CVE\|security\|bump\|upgrade
 # Compare stats
 gh api repos/kiali/kiali/compare/${PREV}...master \
   --jq '{total: .total_commits, files: .files | length}'
+
+# Screenshot links embedded in a PR body (works for any repo)
+gh pr view <PR> --repo kiali/kiali --json body \
+  --jq '.body | [scan("https://[^\\s\\)\\]\"]+") | select(test("\\.(png|jpe?g|gif|webp)(\\?|$)|/(assets|user-images\\.githubusercontent\\.com)/"))] | unique'
 ```
 
 ### kiali/kiali-operator
