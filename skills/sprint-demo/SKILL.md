@@ -104,6 +104,8 @@ gh pr view <N> --repo kiali/kiali --json body \
 
 This catches markdown-embedded images, `user-attachments/assets` links (GitHub drag-and-drop, often short screen recordings), and `user-images.githubusercontent.com` URLs. An empty list just means the PR has no embedded media — check the PR's linked issue too if the slide needs a visual.
 
+Run the extraction over the notable-changes candidates as well, not just pre-picked deep-dives: a notable change (not small, not a bug fix) with a big screenshot or recording belongs on a main slide with its visual, and should be promoted out of the notable-changes bullet list.
+
 ## Step 3 — Classify changes
 
 Assign each item a **category tag** (prefix in slide bullets):
@@ -127,11 +129,12 @@ Assign each item a **category tag** (prefix in slide bullets):
 
 **Bug fixes** — regressions fixed, CVEs, flaky tests, CI hardening.
 
-**Deep-dive topics** — pick 2–3 themes worth a dedicated slide (not just a bullet). Good candidates:
+**Deep-dive topics** — pick 2–4 themes worth a dedicated slide (not just a bullet). Good candidates:
 - Large UX changes with before/after story
 - New architecture (metric federation, canary upgrades)
 - Cross-repo efforts (OSSMC, operator, docs, or helm-charts aligned with a Kiali feature)
 - Documentation or design proposals with external links
+- Notable changes (not small, not bug fixes) whose PRs embed a screenshot or recording — visuals demo well, so promote them from the notable-changes list to a main slide with the screenshot
 
 Skip noise: version-bump commits (`Prepare for next version`), merge commits, routine dependency bumps (unless security/CVE), lint-only changes, and minor cleanups/sub-tasks that belong to a larger epic or PR — fold those into the epic's bullet or drop them.
 
