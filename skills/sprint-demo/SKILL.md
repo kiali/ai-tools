@@ -123,7 +123,7 @@ Assign each item a **category tag** (prefix in slide bullets):
 | `[OSSMC]` | Console plugin changes (`openshift-servicemesh-plugin`) |
 | `[Operator]` | Operator-only changes |
 
-**Notable changes** — user-facing features, significant refactors, dependency upgrades (PatternFly, Istio CRDs), new docs. One line each, include PR number: `(#10257)`.
+**Notable changes** — user-facing features, significant refactors, dependency upgrades (PatternFly, Istio CRDs), new docs. One line each. Do **not** append PR/issue reference numbers (`(#10257)`) — presentations don't include them.
 
 **Bug fixes** — regressions fixed, CVEs, flaky tests, CI hardening.
 
@@ -160,7 +160,7 @@ One major theme per slide. Include:
 - 3–6 bullet points explaining the change
 - Navigation hint where useful (`Overview → Namespaces`)
 - Link to docs if available (`kiali.io/docs/...`)
-- Screenshot links from the PRs (see Step 2), listed as `#NNNN — <url>` under a `Screenshots:` line — the user picks and embeds them in the deck
+- Screenshot links from the PRs (see Step 2), listed as `#NNNN — <url>` under a `Screenshots:` line — the user picks and embeds them in the deck; only the image goes on the slide, the `#NNNN` is provenance for the user
 
 ### Slide — Notable changes
 
@@ -180,8 +180,8 @@ Order: features first (by impact), then infra/CI. Keep to ~8–12 bullets.
 ```
 Bug fixes
 
-[Security] Upgraded <pkg> to <ver>, fixing CVE-XXXX-NNNNN. (#NNNN)
-[Mesh] Fixed ... (#NNNN)
+[Security] Upgraded <pkg> to <ver>, fixing CVE-XXXX-NNNNN
+[Mesh] Fixed ...
 ...
 ```
 
@@ -225,7 +225,7 @@ Emit a single `## Sprint Demo Draft` section containing all slide text, then a `
 ## Quality checklist
 
 - [ ] Every bullet has a category tag `[...]`
-- [ ] PR numbers included where available `(#NNNN)`
+- [ ] No PR/issue reference numbers (`#NNNN`) in slide text — the deck does not include them
 - [ ] CVE fixes list package, version, and CVE id
 - [ ] OSSMC-specific items sourced from `openshift-servicemesh-plugin`, not duplicated from kiali
 - [ ] No duplicate bullets across notable changes and bug fixes
