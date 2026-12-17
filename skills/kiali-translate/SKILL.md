@@ -1,6 +1,6 @@
 ---
 name: kiali-translate
-description: Audit and complete existing Kiali UI localization catalogs. Use for translation coverage checks, gap filling, and explicitly requested translation corrections; not for adding languages.
+description: Audit and complete Kiali UI localization catalogs in kiali/kiali and, when needed, openshift-servicemesh-plugin (vendored Kiali + OSSMC-owned strings). Use for translation coverage checks, gap filling, manual i18n catalog generation, and explicitly requested corrections; not for adding languages.
 ---
 
 # Kiali Translation Maintenance
@@ -56,8 +56,10 @@ so completion does not require eliminating every English match.
 
 ## Establish the reference
 
-Use the user's existing `kiali/kiali` checkout; create a separate clone or worktree
-only when explicitly requested. Preserve local changes, and explain any checkout
+Use the user's existing `kiali/kiali` checkout for standalone Kiali UI work; for
+OSSMC-owned catalogs or vendored paths inside openshift-servicemesh-plugin, see
+[OpenShift Service Mesh Console (OSSMC)](#openshift-service-mesh-console-ossmc)
+below. Create a separate clone or worktree only when explicitly requested. Preserve local changes, and explain any checkout
 conflict rather than stashing, discarding work, or creating another checkout.
 Read its applicable instructions,
 `I18N-AGENTS.md` if present, the internationalization section of
@@ -83,6 +85,48 @@ uncommitted changes, without creating another repository checkout. This keeps
 reference generation from changing the user's catalogs before they are saved or
 audited. If generation is unavailable, report that limitation; do not silently
 invent an English catalog from keys or claim complete coverage.
+
+### OpenShift Service Mesh Console (OSSMC)
+
+Use this subsection when the user mentions OSSMC, openshift-servicemesh-plugin, plugin-only UI (Istios/Kialis pages, lite, fleet-mesh), or a release that ships the console plugin alongside Kiali.
+
+OSSMC vendors the Kiali UI and adds its own strings. There are **two** committed catalog trees in `kiali/openshift-servicemesh-plugin`:
+
+| Tree | Catalog path | Source strings | Typical workflow |
+|------|----------------|----------------|------------------|
+| **Kiali (vendored)** | `plugin/src/kiali/locales/<locale>/translation.json` | Synced from `kiali/kiali` `frontend/public/locales/` via `hack/copy-frontend-src-to-ossmc.sh` | Prefer audit/fill in **`kiali/kiali`** first (this skill’s default paths), then sync locales into OSSMC. Re-run parser only if vendored `src/kiali` changed before sync. |
+| **OSSMC-owned** | `plugin/src/openshift/locales/<locale>/translation.json` | `plugin/src/openshift/`, `plugin/src/lite/`, `plugin/src/fleet-mesh/` | Audit/fill in the **OSSMC** checkout; English reference under `plugin/src/openshift/locales/en/` (gitignored). |
+
+English catalogs are gitignored in both trees (`plugin/src/kiali/locales/en`, `plugin/src/openshift/locales/en`). Compare **values** to the generated English JSON for the same tree, not to JSON keys alone.
+
+**Checkout:** Use the user’s existing `kiali/openshift-servicemesh-plugin` clone when OSSMC-owned strings are in scope. Read `AGENTS.md` (i18n section) and `plugin/i18next-parser.config.ts`. Discover locales from that config; it may list fewer languages than `kiali/kiali` (for example `fr` / `ja` may exist only in vendored catalogs copied from Kiali).
+
+**Generating catalogs (manual only):** Catalogs are **not** updated on `yarn start`, `yarn build`, pre-commit, or image build (aligned with kiali/kiali [#10635](https://github.com/kiali/kiali/pull/10635) and OSSMC [#956](https://github.com/kiali/openshift-servicemesh-plugin/pull/956)). Run the parser when adding or changing `t()` strings, before release, or after syncing Kiali frontend sources:
+
+```bash
+# From openshift-servicemesh-plugin repository root
+make i18n
+
+# Or from plugin/
+cd plugin && yarn i18n          # both trees
+cd plugin && yarn i18n:kiali    # vendored Kiali UI only
+cd plugin && yarn i18n:openshift # OSSMC / lite / fleet-mesh only
+```
+
+Snapshot committed catalogs (or use a disposable worktree) before generation when auditing: `i18next-parser` can rewrite every locale file in the configured set, same as in `kiali/kiali`.
+
+**Using `catalogs.mjs`:** Paths are repository-agnostic. Point `--english` and `--target` at the correct tree, for example:
+
+```bash
+node <skill-dir>/scripts/catalogs.mjs audit \
+  --english plugin/src/openshift/locales/en/translation.json \
+  --target plugin/src/openshift/locales/es/translation.json \
+  --locale es
+```
+
+For vendored Kiali strings inside OSSMC, prefer English from `plugin/src/kiali/locales/en/translation.json` after `yarn i18n:kiali` (or reuse `frontend/public/locales/en/translation.json` from `kiali/kiali` when it matches the synced revision). Apply `I18N-AGENTS.md` from **kiali/kiali** for Kiali UI wording; follow OSSMC `AGENTS.md` for console-only UI.
+
+**Release-oriented order:** (1) complete requested locales in `kiali/kiali` and commit `frontend/public/locales/*`; (2) sync frontend into OSSMC or refresh vendored locales; (3) run `make i18n` in OSSMC if source changed; (4) audit/fill `plugin/src/openshift/locales/*` for plugin-only gaps; (5) commit OSSMC locale JSON. Do not assume a single `yarn i18n` in Kiali updates OSSMC-owned catalogs.
 
 ## Find and interpret candidates
 
